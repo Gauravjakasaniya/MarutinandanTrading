@@ -35,15 +35,6 @@
       margin-bottom: 24px;
     }
 
-    .brand-logo {
-      display: block;
-      width: 148px;
-      height: 88px;
-      flex: 0 0 auto;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-
     h1 { margin: 0; font-size: 24px; letter-spacing: -0.5px; }
 
     .workspace {
@@ -177,14 +168,12 @@
     @media (max-width: 420px) {
       .editor, .preview-panel { padding: 16px; }
       .topbar { display: block; }
-      .brand-logo { width: 132px; height: 78px; margin-bottom: 12px; }
     }
   </style>
 </head>
 <body>
   <main class="app">
     <header class="topbar">
-      <img class="brand-logo" src="IMG-20261011-WA0011.jpg" alt="Jay Balaji Enterprise logo">
       <h1>Jay Balaji Price List</h1>
     </header>
 
@@ -210,12 +199,11 @@
           <span>LIVE PREVIEW</span>
           <span>Jay Balaji · High-resolution portrait</span>
         </div>
-        <svg id="poster" class="poster" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 1024" role="img" aria-label="Jay Balaji Enterprise Gujarati price list poster"></svg>
+        <svg id="poster" class="poster" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 768 1152" role="img" aria-label="Jay Balaji Enterprise Gujarati price list poster"></svg>
       </section>
     </div>
   </main>
 
-  <script src="logo-data.js"></script>
   <script>
     const initialItems = [
       { name: "ખાખી કાટુઁન (પુઠા)", price: "21" },
@@ -265,8 +253,8 @@
       itemList.append(row);
     }
 
-    function textElement(text, x, y, size, weight = 400, color = "#172019", anchor = "middle") {
-      return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="'Shruti','Nirmala UI',sans-serif" font-size="${size}" font-weight="${weight}" fill="${color}">${escapeXml(text)}</text>`;
+    function textElement(text, x, y, size, weight = 600, color = "#172019", anchor = "middle") {
+      return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="'Nirmala UI','Shruti',sans-serif" font-size="${size}" font-weight="${weight}" fill="${color}">${escapeXml(text)}</text>`;
     }
 
     function decoration() {
@@ -318,28 +306,31 @@
             <stop stop-color="#f0b66f" stop-opacity=".22"/>
             <stop offset="1" stop-color="#f0b66f" stop-opacity="0"/>
           </radialGradient>
-          <filter id="remove-white" color-interpolation-filters="sRGB">
-            <feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 -4 0 4"/>
-          </filter>
         </defs>
         <rect width="768" height="1024" fill="url(#paper)"/>
         <ellipse cx="137" cy="361" rx="234" ry="290" fill="url(#wash)"/>
         <ellipse cx="659" cy="630" rx="207" ry="286" fill="url(#wash)" opacity=".55"/>
         ${decoration()}
-        <rect x="274" y="0" width="220" height="112" rx="8" fill="#ffffff" stroke="#e89132" stroke-width="2"/>
-        <svg x="287" y="-7" width="194" height="124" viewBox="90 200 590 365" preserveAspectRatio="xMidYMid meet">
-          <image x="0" y="0" width="768" height="768" href="${window.JAYBALAJI_LOGO_DATA_URI}" filter="url(#remove-white)"/>
-        </svg>
       `;
 
-      markup += textElement("જય બાલાજી એન્ટરપ્રાઇઝ", 384, 170, 37, 700, "#3a2a1e");
-      markup += textElement(`ભાવપત્રક તા: ${date}`, 384, 207, 22, 500, "#3a2a1e");
-      markup += `<path d="M296 220H472" stroke="#e89132" stroke-width="2"/>`;
+      markup += `<rect x="60" y="42" width="648" height="76" rx="38" fill="#18365a" stroke="#d7a64b" stroke-width="5"/>`;
+      markup += `<rect x="67" y="49" width="634" height="62" rx="31" fill="none" stroke="#f6e5bb" stroke-width="1.5"/>`;
+      markup += textElement("જય બાલાજી એન્ટરપ્રાઇઝ", 384, 92, 35, 700, "#fff4d8");
+      markup += `<rect x="128" y="130" width="512" height="42" rx="21" fill="#f3e5c7" stroke="#bd8730" stroke-width="2"/>`;
+      markup += textElement(`ભાવપત્રક તા: ${date}`, 384, 158, 21, 700, "#18365a");
+      markup += `<rect x="74" y="178" width="620" height="44" rx="22" fill="#fffdf8" stroke="#bd8730" stroke-width="2"/>`;
+      markup += textElement("સચિનભાઈ: 9924332704", 229, 207, 19, 700, "#18365a");
+      markup += `<path d="M384 184V216" stroke="#d8c49c" stroke-width="1.5"/>`;
+      markup += textElement("ધવલભાઈ: 6352424320", 539, 207, 19, 700, "#18365a");
+      markup += `<rect x="74" y="227" width="620" height="66" rx="8" fill="#fffdf8" stroke="#bd8730" stroke-width="1.5"/>`;
+      markup += textElement("સરનામું: શિવ પાર્ક સોસાયટીની બાજુમાં,", 384, 247, 18, 700, "#18365a");
+      markup += textElement("સ્વેલોકો સિરામિક સામે, પીપળી ગામ,", 384, 267, 18, 700, "#18365a");
+      markup += textElement("મોરબી.", 384, 287, 18, 700, "#18365a");
 
-      const tableTop = 232;
-      const headerHeight = 32;
-      const rowHeight = 29;
-      const groupGap = 22;
+      const tableTop = 300;
+      const headerHeight = 40;
+      const rowHeight = 42;
+      const groupGap = 20;
       const groupStarts = new Set([3, 9]);
       const tableWidth = 620;
       const tableLeft = 74;
@@ -348,8 +339,8 @@
       markup += `<rect x="${tableLeft}" y="${tableTop}" width="${tableWidth}" height="${tableBottom - tableTop}" fill="#ffffff" stroke="#e89132" stroke-width="1.5"/>`;
       markup += `<rect x="${tableLeft}" y="${tableTop}" width="${tableWidth}" height="${headerHeight}" fill="#e89132"/>`;
       markup += `<path d="M${priceColumnLeft} ${tableTop}V${tableBottom}" stroke="#e89132" stroke-width="1.2"/>`;
-      markup += textElement("વસ્તુ", (tableLeft + priceColumnLeft) / 2, tableTop + 22, 16, 700, "#ffffff");
-      markup += textElement("ભાવ", priceColumnLeft + (tableWidth - (priceColumnLeft - tableLeft)) / 2, tableTop + 22, 16, 700, "#ffffff");
+      markup += textElement("વસ્તુ", (tableLeft + priceColumnLeft) / 2, tableTop + 28, 19, 700, "#ffffff");
+      markup += textElement("ભાવ", priceColumnLeft + (tableWidth - (priceColumnLeft - tableLeft)) / 2, tableTop + 28, 19, 700, "#ffffff");
 
       let rowTop = tableTop + headerHeight;
       items.forEach((item, index) => {
@@ -358,13 +349,13 @@
           markup += `<path d="M${priceColumnLeft} ${rowTop}V${rowTop + groupGap}" stroke="#e89132" stroke-width=".8"/>`;
           rowTop += groupGap;
         }
-        const textY = rowTop + 21;
+        const textY = rowTop + 29;
         if (index % 2 === 1) {
           markup += `<rect x="${tableLeft}" y="${rowTop}" width="${tableWidth}" height="${rowHeight}" fill="#fff8ef"/>`;
         }
-        markup += `<rect x="${priceColumnLeft}" y="${rowTop}" width="${tableWidth - (priceColumnLeft - tableLeft)}" height="${rowHeight}" fill="#fff1df" stroke="#e89132" stroke-width=".8"/>`;
-        markup += textElement(item.name, (tableLeft + priceColumnLeft) / 2, textY, 18, 400, "#3a2a1e");
-        markup += textElement(item.price, priceColumnLeft + (tableWidth - (priceColumnLeft - tableLeft)) / 2, textY, 17, 600, "#a94e12");
+        markup += `<rect x="${priceColumnLeft}" y="${rowTop}" width="${tableWidth - (priceColumnLeft - tableLeft)}" height="${rowHeight}" fill="#fff0d6" stroke="#d8a64d" stroke-width="1"/>`;
+        markup += textElement(item.name, (tableLeft + priceColumnLeft) / 2, textY, 26, 700, "#18365a");
+        markup += textElement(item.price, priceColumnLeft + (tableWidth - (priceColumnLeft - tableLeft)) / 2, textY, 26, 700, "#9a4810");
         if (index < items.length - 1 && !groupStarts.has(index + 1)) {
           markup += `<path d="M${tableLeft} ${rowTop + rowHeight}H${tableLeft + tableWidth}" stroke="#edcfac" stroke-width=".8"/>`;
         }
@@ -374,23 +365,13 @@
       const notesTop = tableBottom + 18;
       markup += `<rect x="${tableLeft}" y="${notesTop}" width="${tableWidth}" height="112" fill="#ffffff" stroke="#e89132" stroke-width="1.2"/>`;
       markup += textElement("ખાસ નોંધ", 384, notesTop + 18, 14, 700, "#a94e12");
-      markup += textElement("મિક્સ ચોપડીમાં કલર પેપર્સ, બિલ બુક,", 384, notesTop + 38, 15, 400, "#3a2a1e");
-      markup += textElement("પેમ્પલેટ ચાલશે નહિ.", 384, notesTop + 56, 15, 400, "#3a2a1e");
+      markup += textElement("મિક્સ ચોપડીમાં કલર પેપર્સ, બિલ બુક,", 384, notesTop + 38, 15, 600, "#3a2a1e");
+      markup += textElement("પેમ્પલેટ ચાલશે નહિ.", 384, notesTop + 56, 15, 600, "#3a2a1e");
       markup += `<path d="M${tableLeft} ${notesTop + 65}H${tableLeft + tableWidth}" stroke="#edcfac" stroke-width=".8"/>`;
-      markup += textElement("દર રવિવારે બપોર 2:00 વાગ્યા પછી બંધ રહેશે,", 384, notesTop + 84, 14, 400, "#3a2a1e");
-      markup += textElement("જેની ખાસ નોંધ લેવી.", 384, notesTop + 102, 14, 400, "#3a2a1e");
+      markup += textElement("દર રવિવારે બપોર 2:00 વાગ્યા પછી બંધ રહેશે,", 384, notesTop + 84, 14, 600, "#3a2a1e");
+      markup += textElement("જેની ખાસ નોંધ લેવી.", 384, notesTop + 102, 14, 600, "#3a2a1e");
 
-      const addressTop = notesTop + 124;
-      markup += `<rect x="${tableLeft}" y="${addressTop}" width="${tableWidth}" height="58" fill="#ffffff" stroke="#e89132" stroke-width="1"/>`;
-      markup += textElement("અડ્રેશ: શિવ પાર્ક સોસાયટીની બાજુમાં, સ્વેલોકો સિરામિક સામે,", 384, addressTop + 22, 14, 400, "#3a2a1e");
-      markup += textElement("પીપળી ગામ, મોરબી.", 384, addressTop + 43, 14, 400, "#3a2a1e");
-
-      const contactsTop = addressTop + 68;
-      markup += `<rect x="${tableLeft}" y="${contactsTop}" width="${tableWidth}" height="38" fill="#ffffff" stroke="#e89132" stroke-width="1"/>`;
-      markup += `<path d="M384 ${contactsTop}V${contactsTop + 38}" stroke="#edcfac" stroke-width="1"/>`;
-      markup += textElement("સચિનભાઈ: 9924332704", 229, contactsTop + 24, 15, 500, "#3a2a1e");
-      markup += textElement("ધવલભાઈ: 6352424320", 539, contactsTop + 24, 15, 500, "#3a2a1e");
-      markup += textElement("Made by @gaurav jakasaniya", 384, 987, 13, 400, "#d5d9e5");
+      markup += textElement("Made by @gaurav jakasaniya", 384, 1125, 13, 600, "#d5d9e5");
       poster.innerHTML = markup;
     }
 
@@ -409,7 +390,7 @@
         try {
           const canvas = document.createElement("canvas");
           canvas.width = 2304;
-          canvas.height = 3072;
+          canvas.height = 3456;
           const context = canvas.getContext("2d");
           if (!context) throw new Error("Your browser could not create an image canvas.");
           context.fillStyle = "#fffaf3";
